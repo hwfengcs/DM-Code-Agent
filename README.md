@@ -53,7 +53,7 @@ DM-Code-Agent turns a run into **one offline HTML report** (zero server, zero ne
 Install once (Python 3.10+, core CLI only — no Node.js or web server required):
 
 ```bash
-pip install "https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.1.1/dm_code_agent-2.1.1-py3-none-any.whl"
+pip install "https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
 ```
 
 ### Option A · One-command no-key demo

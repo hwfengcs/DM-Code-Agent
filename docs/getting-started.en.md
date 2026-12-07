@@ -10,12 +10,12 @@ Use Python 3.10+ in a virtual environment. The release wheel includes the browse
 you do not need Node.js:
 
 ```bash
-python -m pip install "dm-code-agent[web] @ https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.1.0/dm_code_agent-2.1.0-py3-none-any.whl"
+python -m pip install "dm-code-agent[web] @ https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
 ```
 
 For an isolated tool installation, replace `python -m pip install` with `uv tool install`.
 Leave out `[web]` if you only need the CLI. Packages and checksums are attached to
-[v2.1.0](https://github.com/hwfengcs/DM-Code-Agent/releases/tag/v2.1.0).
+[v2.2.0](https://github.com/hwfengcs/DM-Code-Agent/releases/tag/v2.2.0).
 Package-name installation from PyPI is not available yet; use the release URL above.
 
 ## Inspect your first run

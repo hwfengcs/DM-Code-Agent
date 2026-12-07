@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-07
+
+### External run diagnosis, upgraded standalone HTML reports, and one-command demo
+
+- Added **`dm-agent-trace diagnose`** (`dm_agent/tracing/diagnose.py`), a lightweight plugin
+  subcommand in the decoupled `tracing` layer that diagnoses local `git diff`, `pytest` logs
+  or commands (`--pytest-log` / `--run-pytest` / `--command`), and external **Claude Code** /
+  **Codex** / generic JSONL logs (`--claude-log` / `--codex-log` / `--log`) without switching
+  coding agents.
+- Defensive external log parsing degrades unrecognized event types, tool names, or malformed
+  lines to `unknown` without crashing or fabricating pass states, while keeping `summary-only`
+  as the default HTML privacy boundary and applying pattern-based redaction on `--include-content`.
+- Upgraded standalone HTML reports (`dm_agent/tracing/export_html.py`) with a **Diagnostic
+  Summary** card (health score/grade, primary-to-final failure stage, recovery, verification,
+  and hygiene signals), highlighted **First Failure Evidence** tracebacks, full unified diff
+  rendering, and interactive `All / Failures / Edits / Checks` step filters — preserving strict
+  CSP (`default-src 'none'` + single inline script SHA-256) and zero network requests.
+- Updated **`dm-agent-demo`** to automatically generate a combined dual-run `report.html`
+  (verified repair vs. verification gap) in one command, with an optional `--open` flag.
+- Refreshed bilingual `README.md` / `README_ZH.md`, committed public static sample
+  `docs/demo-report.html`, synced GitHub Pages (`demo-report.html`), added zero-dependency
+  high-DPI screenshot scripts (`scripts/capture_readme_assets.py`), and expanded regression
+  tests and CI smoke checks (`915 passed`).
+
 ### First-run paths and maintenance evidence
 
 - Added a complete English getting-started guide and bilingual Xinference/Qwen recipes.

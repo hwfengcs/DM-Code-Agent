@@ -14,7 +14,7 @@
 ```bash
 uv sync --frozen --extra dev          # dev extra 自引用 web extra，一条装齐
 # 或安装发布的 wheel：
-pip install "dm-code-agent[web] @ https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.1.0/dm_code_agent-2.1.0-py3-none-any.whl"
+pip install "dm-code-agent[web] @ https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
 
 dm-agent-web --read-only              # 只读展厅：只能审计，不能发起运行
 dm-agent-web                          # 完整工作台

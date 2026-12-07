@@ -53,7 +53,7 @@ DM-Code-Agent 把一次运行浓缩成**一个离线单文件 HTML 报告**（�
 仅需安装核心包（Python 3.10+，不需要 Node.js 或启动 Web 服务端）：
 
 ```bash
-pip install "https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.1.1/dm_code_agent-2.1.1-py3-none-any.whl"
+pip install "https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
 ```
 
 ### 方式一 · 一条命令跑通 No-Key Demo

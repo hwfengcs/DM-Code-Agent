@@ -6,20 +6,20 @@
 
 ## 安装
 
-需要 Python 3.10+。从 v2.1.0 GitHub Release 安装，前端产物随 wheel 分发，不需要 Node.js：
+需要 Python 3.10+。从 v2.2.0 GitHub Release 安装，前端产物随 wheel 分发，不需要 Node.js：
 
 ```bash
-pip install "dm-code-agent[web] @ https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.1.0/dm_code_agent-2.1.0-py3-none-any.whl"
+pip install "dm-code-agent[web] @ https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
 ```
 
 只需要 CLI 时不装 Web extra：
 
 ```bash
-pip install https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.1.0/dm_code_agent-2.1.0-py3-none-any.whl
+pip install https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl
 ```
 
 想隔离到独立工具环境，可以把第一条命令的 `pip install` 换为 `uv tool install`。
-Release 附件见 [v2.1.0](https://github.com/hwfengcs/DM-Code-Agent/releases/tag/v2.1.0)。
+Release 附件见 [v2.2.0](https://github.com/hwfengcs/DM-Code-Agent/releases/tag/v2.2.0)。
 
 开发者从源码安装，使用 CI 相同的锁文件：
 

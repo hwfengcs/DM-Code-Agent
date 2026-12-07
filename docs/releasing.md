@@ -1,6 +1,6 @@
 # 发布与安装
 
-v2.1.1 的正式安装入口是 [GitHub Release](https://github.com/hwfengcs/DM-Code-Agent/releases/tag/v2.1.1)
+v2.2.0 的正式安装入口是 [GitHub Release](https://github.com/hwfengcs/DM-Code-Agent/releases/tag/v2.2.0)
 中的 wheel。PyPI 发布需要维护者先完成账号与 Trusted Publisher 绑定；在实际发布成功前，
 不要把 `pip install dm-code-agent` 当作可用的安装入口，也不要把 CI 或 GitHub Release 成功视为 PyPI 发布成功。
 
@@ -9,9 +9,9 @@ v2.1.1 的正式安装入口是 [GitHub Release](https://github.com/hwfengcs/DM-
 建议在 Python 3.10+ 的虚拟环境中执行：
 
 ```bash
-python -m pip install "dm-code-agent[web] @ https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.1.1/dm_code_agent-2.1.1-py3-none-any.whl"
+python -m pip install "dm-code-agent[web] @ https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
 dm-agent-demo --output demo-run
-dm-agent-trace export demo-run/sessions/verified.jsonl --output verified.html --include-content
+dm-agent-trace diagnose --run-pytest --output diagnosis.html --include-content
 dm-agent-web --read-only --sessions-dir demo-run/sessions
 ```
 

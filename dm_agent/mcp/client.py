@@ -353,7 +353,7 @@ class MCPClient:
             {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {},
-                "clientInfo": {"name": "dm-code-agent", "version": "2.1.1"},
+                "clientInfo": {"name": "dm-code-agent", "version": "2.2.0"},
             },
         )
 
