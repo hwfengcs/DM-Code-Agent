@@ -19,7 +19,7 @@ def test_public_exhibit_contains_evidence_without_local_paths(tmp_path: Path) ->
     assert "step limit without completion" in case_report
     assert "2 failed, 464 passed" in case_report
     assert json.loads((output / "demo-manifest.json").read_text()) == manifest
-    for name in ("verified.html", "unverified.html", "demo-manifest.json"):
+    for name in ("verified.html", "unverified.html", "demo-report.html", "demo-manifest.json"):
         content = (output / name).read_text(encoding="utf-8")
         for private in (str(tmp_path), str(Path.home())):
             assert private not in content

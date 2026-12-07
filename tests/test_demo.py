@@ -53,6 +53,17 @@ def test_demo_runs_real_tests_and_keeps_original_evidence(tmp_path, monkeypatch)
     assert "Ran 4 tests" in checks[1]["observation"]
     assert "\nOK" in checks[1]["observation"]
 
+    report_path = output / manifest["report"]
+    assert report_path.is_file()
+    report_html = report_path.read_text(encoding="utf-8")
+    assert "Diagnostic summary" in report_html
+    assert "First failure evidence" in report_html
+    assert "Replacement excerpt" in report_html
+    assert "Verification gap:" in report_html
+    assert "AssertionError" in report_html
+    assert "user-secret-must-not-appear" not in report_html
+    assert str(output) not in report_html
+
 
 @pytest.mark.parametrize("kind", ["file", "directory"])
 def test_demo_rejects_existing_content_without_changing_it(tmp_path, kind):
@@ -105,6 +116,18 @@ def test_demo_cli_creates_evidence_without_pytest(tmp_path, monkeypatch, capsys)
 
     assert len(commands) == 2
     assert all("unittest" in command for command in commands)
-    assert "No model is called" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "No model is called" in out
+    assert "Standalone HTML report" in out
+    assert (output / "report.html").is_file()
     assert main(["--output", str(output)]) == 2
     assert "existing files are preserved" in capsys.readouterr().err
+
+
+def test_demo_cli_open_flag_opens_generated_report(tmp_path, monkeypatch):
+    opened: list[str] = []
+    monkeypatch.setattr("dm_agent.demo.webbrowser.open", lambda url: opened.append(url) or True)
+    output = tmp_path / "open-demo"
+
+    assert main(["--output", str(output), "--open"]) == 0
+    assert opened == [(output.resolve() / "report.html").as_uri()]

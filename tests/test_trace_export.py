@@ -352,3 +352,52 @@ def test_offline_demo_cli_report_keeps_identity_and_real_local_verification(tmp_
     assert "Replacement excerpt" in verified_report
     assert "Verification gap:" not in verified_report
     assert "Verification gap:" in unverified_report
+
+
+def test_diagnostic_summary_and_filters_preserve_privacy_and_highlight_failures() -> None:
+    entries = [
+        _entry("run_start", task="Fix parser"),
+        _entry(
+            "tool_call",
+            step_number=1,
+            action="git_diff",
+            action_input={"diff": "--- a/p.py\n+++ b/p.py\n@@ -1 +1 @@\n-old\n+new"},
+            observation="M p.py",
+            failed=False,
+        ),
+        _entry(
+            "step",
+            step_number=1,
+            action="git_diff",
+            action_input={"diff": "--- a/p.py\n+++ b/p.py\n@@ -1 +1 @@\n-old\n+new"},
+            observation="M p.py",
+        ),
+        _entry(
+            "tool_call",
+            step_number=2,
+            action="run_tests",
+            observation="returncode: 1\nTraceback (most recent call last):\nAssertionError: mismatch",
+            failed=True,
+        ),
+        _entry(
+            "step",
+            step_number=2,
+            action="run_tests",
+            observation="returncode: 1\nTraceback (most recent call last):\nAssertionError: mismatch",
+        ),
+        _entry("run_end", status="PRIVATE_LEAK_STATUS", metadata={}),
+    ]
+    summary_report = export_session_report(entries, include_content=False)
+    assert "Diagnostic summary" in summary_report
+    assert "PRIVATE_LEAK_STATUS" not in summary_report
+    assert "First failure evidence" not in summary_report
+    assert "AssertionError" not in summary_report
+    assert 'data-filter="failure"' in summary_report
+
+    full_report = export_session_report(entries, include_content=True)
+    assert "Diagnostic summary" in full_report
+    assert "First failure evidence" in full_report
+    assert "Git diff" in full_report
+    assert "diff-add" in full_report
+    assert "log-err" in full_report
+    assert "AssertionError: mismatch" in full_report

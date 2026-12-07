@@ -66,6 +66,11 @@ jobs:
       - name: List coding benchmark tasks
         run: uv run --frozen python -m dm_agent.benchmarks.cli --list
 
+      - name: Smoke test no-key demo and external diagnose CLI
+        run: |
+          uv run --frozen dm-agent-demo --output build/ci-demo
+          uv run --frozen dm-agent-trace diagnose --no-git --pytest-log docs/case-studies/failure-classification/before.txt --output build/ci-diagnose.html
+
       - name: Lint
         run: uv run --frozen python -m ruff check .
 
