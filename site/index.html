@@ -227,11 +227,12 @@
             <span>Terminal</span
             ><button type="button" id="copy-command">Copy commands</button>
           </div>
-          <pre><code id="install-command">python -m pip install "https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.1.0/dm_code_agent-2.1.0-py3-none-any.whl"
+          <pre><code id="install-command">python -m pip install "https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.1.1/dm_code_agent-2.1.1-py3-none-any.whl"
 dm-agent-demo --output demo-run
-dm-agent-trace export demo-run/sessions/verified.jsonl --output repair.html --include-content</code></pre>
+# Or diagnose any local git diff + pytest failure without switching agents:
+dm-agent-trace diagnose --run-pytest --output diagnosis.html --include-content</code></pre>
           <p>
-            Open <code>repair.html</code> in your browser. The demo writes only
+            Open <code>demo-run/report.html</code> directly in your browser. The demo writes only
             inside its new directory; existing contents are never overwritten.
           </p>
           <p id="copy-status" role="status"></p>

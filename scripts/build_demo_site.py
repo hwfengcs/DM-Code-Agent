@@ -77,10 +77,13 @@ def build_site(output: Path, demo_output: Path) -> dict[str, Any]:
         f"fixture/{path.name}": hashlib.sha256(path.read_bytes()).hexdigest()
         for path in sorted(fixture.iterdir())
     }
+    combined_entries: list[dict[str, Any]] = []
     for case in manifest["cases"]:
         name = case["id"]
+        entries = load_session_entries(demo_output / case["trace"])
+        combined_entries.extend(entries)
         report = export_session_report(
-            load_session_entries(demo_output / case["trace"]),
+            entries,
             source_name=f"{name}.jsonl",
             include_content=True,
             demo=True,
@@ -96,6 +99,14 @@ def build_site(output: Path, demo_output: Path) -> dict[str, Any]:
                 "verification_gap": case["verification_gap"],
             }
         )
+    combined_report = export_session_report(
+        combined_entries,
+        source_name="dm-agent-demo",
+        include_content=True,
+        demo=True,
+    )
+    (output / "demo-report.html").write_text(combined_report, encoding="utf-8")
+    public["combined_report"] = "demo-report.html"
     (output / "demo-manifest.json").write_text(
         json.dumps(public, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )

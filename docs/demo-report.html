@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-hj2jbDwUcI/lYsGr2nFiPAyqyA/u21ofFW5wgCpebvs='; base-uri 'none'; form-action 'none'"><title>DM-Code-Agent · Run report</title><style>
+:root{color-scheme:light;--ink:#16181d;--muted:#5c6470;--line:#e4e7ec;--surface:#ffffff;
+--bg:#f7f8fa;--blue:#0958d9;--blue-bg:#eef4ff;--green:#18794e;--green-bg:#eaf7f0;
+--orange:#ad5700;--orange-bg:#fff5e8;--red:#c62828;--red-bg:#fff0f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.6 'Geist','Inter','Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:3px}a:focus-visible,summary:focus-visible,
+select:focus-visible,button:focus-visible{outline:3px solid #0071e3;outline-offset:3px}
+header,main,footer{max-width:1120px;margin:auto;padding:32px 40px}
+header{padding-top:44px;padding-bottom:24px}.brand{font-weight:650;letter-spacing:-.02em;
+display:flex;align-items:center;gap:10px}.brand-mark{display:inline-grid;place-items:center;
+width:32px;height:32px;border:1px solid #d0d5dd;background:var(--surface);border-radius:9px;
+font:600 12px 'Geist Mono',monospace}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+color:var(--muted);margin:28px 0 10px}h1{font-size:clamp(32px,4.5vw,48px);line-height:1.08;
+letter-spacing:-.045em;font-weight:650;margin:0 0 14px}h2{font-size:24px;line-height:1.3;
+letter-spacing:-.03em;margin:0}h3{font-size:16px;margin:0 0 12px;font-weight:600}
+p{margin:8px 0 0}.lede{max-width:680px;font-size:16px;color:var(--muted)}
+.policy{margin-top:20px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;
+background:var(--surface);max-width:960px;font-size:13px;color:var(--muted)}.policy strong{color:var(--ink)}
+.demo{display:inline-block;color:var(--orange);font-size:12px;font-weight:600;
+background:var(--orange-bg);border:1px solid #f4dcb7;padding:4px 10px;border-radius:6px;margin-bottom:14px}
+main{padding-top:8px}.selector{display:flex;align-items:center;justify-content:space-between;
+gap:20px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:26px}
+label{font-size:13px;font-weight:600}select{font:inherit;font-size:13px;padding:9px 36px 9px 12px;
+border:1px solid #d0d5dd;background:var(--surface);border-radius:8px;max-width:75%}
+.run[hidden]{display:none}.run-heading{display:flex;align-items:center;justify-content:space-between;
+gap:20px;flex-wrap:wrap}.heading-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.subtle{color:var(--muted);font-size:13px}.badge{display:inline-flex;align-items:center;
+gap:6px;font-size:12px;font-weight:600;border-radius:6px;padding:4px 10px;white-space:nowrap;
+background:#eef0f4;color:var(--muted)}.badge.success{background:var(--green-bg);color:var(--green)}
+.badge.failure{background:var(--red-bg);color:var(--red)}.badge.warning{background:var(--orange-bg);color:var(--orange)}
+.badge.info{background:var(--blue-bg);color:var(--blue)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:22px 0 24px}
+.metric{background:var(--surface);padding:18px 20px}.metric span{display:block;color:var(--muted);
+font-size:12px}.metric strong{font-size:26px;font-weight:600;letter-spacing:-.035em}
+.diag-card{border:1px solid var(--line);background:var(--surface);border-radius:12px;
+padding:20px 22px;margin:0 0 26px}.diag-head{display:flex;align-items:center;
+justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.diag-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.diag-item{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.diag-item .k{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;
+text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.diag-item .v{font-size:14px;font-weight:600;color:var(--ink)}
+.diag-item .d{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.issue-list{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.issue-list li{font-size:13px;padding:10px 13px;border-radius:8px;background:var(--orange-bg);
+border-left:3px solid #dba864;color:#7a3e00}
+.issue-list li.severe{background:var(--red-bg);border-left-color:var(--red);color:#8f1d1d}
+.root-cause{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.root-cause-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+flex-wrap:wrap;margin-bottom:8px}
+.section{margin-top:26px}.section-head{display:flex;align-items:center;justify-content:space-between;
+gap:16px;flex-wrap:wrap;margin:0 0 12px}.content{border:1px solid var(--line);background:var(--surface);
+border-radius:12px;padding:18px 22px}.notice{border-left:3px solid #dba864;padding:10px 15px;
+background:var(--orange-bg);border-radius:0 8px 8px 0;color:var(--orange);font-size:13px;margin:18px 0}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filter-btn,.toggle-details{font:inherit;font-size:12px;font-weight:600;padding:5px 11px;
+border-radius:7px;border:1px solid #d0d5dd;background:var(--surface);color:var(--muted);cursor:pointer}
+.filter-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toggle-details:hover,.filter-btn:hover{border-color:#98a2b3}
+.timeline{list-style:none;margin:0;padding:0;border:1px solid var(--line);background:var(--surface);
+border-radius:12px;overflow:hidden}
+.step{padding:16px 20px}.step[hidden]{display:none}.step+.step{border-top:1px solid var(--line)}
+.step.step-failed{background:#fffafa}.step-head{display:flex;gap:12px;align-items:center}
+.number{width:27px;height:27px;border:1px solid var(--line);border-radius:50%;display:inline-grid;
+place-items:center;font-size:11px;color:var(--muted);flex-shrink:0;background:var(--bg)}
+.action{font-family:'Geist Mono','SFMono-Regular',Consolas,monospace;font-size:13px;font-weight:550;
+overflow-wrap:anywhere}.step-head .badge{margin-left:auto}details{margin-top:12px;padding-left:39px}
+summary{cursor:pointer;color:var(--blue);font-size:12px;font-weight:600;width:fit-content}
+pre{font:12px/1.65 'Geist Mono','SFMono-Regular',Consolas,monospace;white-space:pre-wrap;
+overflow-wrap:anywhere;margin:10px 0 0;background:#f4f6f8;border:1px solid #e7eaef;
+border-radius:8px;padding:14px 16px;max-height:420px;overflow:auto}
+.diff{padding:12px 14px}.diff-line{display:block;min-height:1.65em;padding:0 4px;border-radius:3px}
+.diff-add{background:#e6f6ec;color:#145a32}.diff-remove{background:#fdecea;color:#8e1b1b}
+.diff-hunk{background:var(--blue-bg);color:var(--blue);font-weight:600}.diff-header{color:var(--muted)}
+.log-line{display:block;min-height:1.65em;padding:0 4px;border-radius:3px}
+.log-err{background:#fdecea;color:#8e1b1b;font-weight:600}.log-warn{background:#fff5e6;color:#8a4500}
+.log-ok{background:#e6f6ec;color:#145a32;font-weight:600}
+.evidence{display:flex;gap:12px;align-items:center;justify-content:space-between;
+padding:10px 0}.evidence+.evidence{border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding-top:22px;margin-top:38px;font-size:12px;
+color:var(--muted);display:flex;gap:20px;justify-content:space-between}
+@media(max-width:760px){.diag-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){header,main,footer{padding-left:18px;padding-right:18px}
+header{padding-top:28px}.metrics,.diag-grid{grid-template-columns:repeat(2,1fr)}.metric{padding:14px 16px}
+.run-heading{align-items:flex-start}.step{padding:14px}details{padding-left:0}.selector{gap:12px;flex-wrap:wrap}
+select{max-width:100%;width:100%}.step-head{flex-wrap:wrap;gap:9px}.step-head .badge{font-size:11px}
+.content,.diag-card{padding:15px}footer{flex-direction:column}.section-head{align-items:flex-start}}
+@media print{body{background:white}header,main,footer{max-width:none;padding:18px}
+.selector,.controls{display:none}.run[hidden]{display:block}.run{break-before:page}pre{max-height:none}
+details{display:block}summary{color:var(--ink)}}
+</style></head><body><header><div class="brand"><span class="brand-mark">DM</span> DM-Code-Agent</div><p class="eyebrow">Standalone diagnostic report</p><span class="demo">Scripted demo · real local tools · no model call</span><h1>Run evidence, ready to inspect.</h1><p class="lede">Follow the changes. Diagnose the failure. Inspect the test evidence.</p><div class="policy"><strong>Sharing policy</strong><br>Content included · pattern-based redaction applied. Task text, final answers, tool receipts and replacement excerpts are included. Review this file locally before sharing; redaction cannot detect every private detail.<br>Checkpoint state, raw LLM messages and system prompts are never exported. This file makes no network requests.</div><p class="subtle">Source: dm-agent-demo</p></header><main><div class="selector"><label for="run-picker">Inspect a run</label><select id="run-picker"><option value="0">Run 01 of 02 · Success reported · Health: good (0.85)</option><option value="1">Run 02 of 02 · Success reported · Verification gap · Health: warning (0.80)</option></select></div><section class="run" id="run-1" aria-label="Run 1"><div class="run-heading"><div><h2>Run 01</h2><p class="subtle"><span class="badge warning">Scripted demo · no model call</span></p></div><div class="heading-badges"><span class="badge success">Health: good (0.85)</span><span class="badge success">Success reported</span></div></div><div class="metrics"><div class="metric"><span>Recorded steps</span><strong>5</strong></div><div class="metric"><span>Verification actions</span><strong>2</strong></div><div class="metric"><span>Replans</span><strong>0</strong></div><div class="metric"><span>Recorded duration</span><strong>0.49s</strong></div></div><section class="diag-card" aria-label="Diagnostic summary"><div class="diag-head"><div><h3>Diagnostic summary</h3><p class="subtle">Deterministic trace analysis — failure stage, verification, and hygiene signals</p></div><span class="badge success">Health: good (0.85)</span></div><div class="diag-grid"><div class="diag-item"><span class="k">Failure stage</span><span class="v">verification → none</span><span class="d">Primary → final stage</span></div><div class="diag-item"><span class="k">Recovery</span><span class="v">Recovered</span><span class="d">1 failure(s), 0 replan(s)</span></div><div class="diag-item"><span class="k">Verification</span><span class="v">2 check(s)</span><span class="d">Verified before completion</span></div><div class="diag-item"><span class="k">Hygiene signals</span><span class="v">Clean</span><span class="d">blind-edits=0, guards=0, truncations=0</span></div></div><ul class="issue-list"><li>Failure without replan: an error occurred with no subsequent recovery plan recorded.</li></ul><div class="root-cause"><div class="root-cause-head"><h3>First failure evidence</h3><span class="badge failure">Step 01 · run_tests</span></div><pre><span class="log-line">stderr:</span><span class="log-line">F...</span><span class="log-line">======================================================================</span><span class="log-line log-err">FAIL: test_exhausted_budget_is_rejected (test_retry.RetryBoundaryTests.test_exhausted_budget_is_rejected)</span><span class="log-line">----------------------------------------------------------------------</span><span class="log-line log-err">Traceback (most recent call last):</span><span class="log-line log-warn">  File &quot;[local path]\test_retry.py&quot;, line 14, in test_exhausted_budget_is_rejected</span><span class="log-line">    self.assertFalse(should_retry(3, 3))</span><span class="log-line">    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^</span><span class="log-line log-err">AssertionError: True is not false</span><span class="log-line"></span><span class="log-line">----------------------------------------------------------------------</span><span class="log-line">Ran 4 tests in 0.001s</span><span class="log-line"></span><span class="log-line log-err">FAILED (failures=1)</span><span class="log-line log-err">returncode: 1</span></pre></div></section><div class="content"><h3>Task</h3><pre>Fix the retry boundary in retry.py, then run the local tests to verify the change.</pre></div><div class="section content"><h3>Final answer</h3><pre>Fixed the retry boundary. All four unittest checks passed.</pre></div><section class="section"><div class="section-head"><h3>Verification evidence</h3><span class="subtle">Recorded commands, not a coverage guarantee</span></div><div class="content"><div class="evidence"><span class="action">run_tests</span><span class="badge failure">Exit 1</span></div><div class="evidence"><span class="action">run_tests</span><span class="badge success">Exit 0</span></div></div></section><section class="section"><div class="section-head"><div><h3>Execution trail</h3><span class="subtle">Original log remains unchanged</span></div><div class="controls" role="group" aria-label="Filter steps"><button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (5)</button><button type="button" class="filter-btn" data-filter="failure" aria-pressed="false">Failures (1)</button><button type="button" class="filter-btn" data-filter="edit" aria-pressed="false">Edits (1)</button><button type="button" class="filter-btn" data-filter="check" aria-pressed="false">Checks (2)</button><button type="button" class="toggle-details" data-expanded="false">Expand details</button></div></div><ol class="timeline"><li class="step step-failed" data-tags="failure check"><div class="step-head"><span class="number">01</span><span class="action">run_tests</span><span class="badge failure">Failed</span></div><details open><summary>Tool receipt</summary><pre><span class="log-line">stderr:</span><span class="log-line">F...</span><span class="log-line">======================================================================</span><span class="log-line log-err">FAIL: test_exhausted_budget_is_rejected (test_retry.RetryBoundaryTests.test_exhausted_budget_is_rejected)</span><span class="log-line">----------------------------------------------------------------------</span><span class="log-line log-err">Traceback (most recent call last):</span><span class="log-line log-warn">  File &quot;[local path]\test_retry.py&quot;, line 14, in test_exhausted_budget_is_rejected</span><span class="log-line">    self.assertFalse(should_retry(3, 3))</span><span class="log-line">    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^</span><span class="log-line log-err">AssertionError: True is not false</span><span class="log-line"></span><span class="log-line">----------------------------------------------------------------------</span><span class="log-line">Ran 4 tests in 0.001s</span><span class="log-line"></span><span class="log-line log-err">FAILED (failures=1)</span><span class="log-line log-err">returncode: 1</span></pre></details></li><li class="step" data-tags=""><div class="step-head"><span class="number">02</span><span class="action">read_file</span><span class="badge success">Completed</span></div><details><summary>Tool receipt</summary><pre><span class="log-line">def should_retry(attempt: int, max_attempts: int) -&gt; bool:</span><span class="log-line">    &quot;&quot;&quot;Return whether another attempt fits within the configured limit.&quot;&quot;&quot;</span><span class="log-line">    return attempt &lt;= max_attempts</span><span class="log-line"></span></pre></details></li><li class="step" data-tags="edit"><div class="step-head"><span class="number">03</span><span class="action">edit_file</span><span class="badge success">Completed</span></div><details open><summary>Replacement excerpt</summary><p class="subtle">Recorded replacement arguments, not a full repository diff. Check the tool receipt to see whether the edit was applied.</p><pre class="diff"><span class="diff-line diff-header">--- before excerpt</span><span class="diff-line diff-header">+++ after excerpt</span><span class="diff-line diff-hunk">@@ -1 +1 @@</span><span class="diff-line diff-remove">-attempt &lt;= max_attempts</span><span class="diff-line diff-add">+attempt &lt; max_attempts</span></pre></details><details><summary>Tool receipt</summary><pre><span class="log-line">已按内容替换 retry.py 的 1 处（23 -&gt; 22 字符）。</span><span class="log-line">[编辑后] 第 1-3 行（共 3 行）：</span><span class="log-line">     1 | def should_retry(attempt: int, max_attempts: int) -&gt; bool:</span><span class="log-line">     2 |     &quot;&quot;&quot;Return whether another attempt fits within the configured limit.&quot;&quot;&quot;</span><span class="log-line">&gt;    3 |     return attempt &lt; max_attempts</span></pre></details></li><li class="step" data-tags="check"><div class="step-head"><span class="number">04</span><span class="action">run_tests</span><span class="badge success">Completed</span></div><details><summary>Tool receipt</summary><pre><span class="log-line">stderr:</span><span class="log-line">....</span><span class="log-line">----------------------------------------------------------------------</span><span class="log-line">Ran 4 tests in 0.000s</span><span class="log-line"></span><span class="log-line log-ok">OK</span><span class="log-line log-ok">returncode: 0</span></pre></details></li><li class="step" data-tags=""><div class="step-head"><span class="number">05</span><span class="action">finish</span><span class="badge ">Recorded</span></div><details><summary>Tool receipt</summary><pre><span class="log-line">&lt;finished&gt;</span></pre></details></li></ol></section></section><section class="run" id="run-2" aria-label="Run 2"><div class="run-heading"><div><h2>Run 02</h2><p class="subtle"><span class="badge warning">Scripted demo · no model call</span></p></div><div class="heading-badges"><span class="badge warning">Health: warning (0.80)</span><span class="badge success">Success reported</span></div></div><div class="metrics"><div class="metric"><span>Recorded steps</span><strong>3</strong></div><div class="metric"><span>Verification actions</span><strong>0</strong></div><div class="metric"><span>Replans</span><strong>0</strong></div><div class="metric"><span>Recorded duration</span><strong>0.01s</strong></div></div><section class="diag-card" aria-label="Diagnostic summary"><div class="diag-head"><div><h3>Diagnostic summary</h3><p class="subtle">Deterministic trace analysis — failure stage, verification, and hygiene signals</p></div><span class="badge warning">Health: warning (0.80)</span></div><div class="diag-grid"><div class="diag-item"><span class="k">Failure stage</span><span class="v">none → none</span><span class="d">Primary → final stage</span></div><div class="diag-item"><span class="k">Recovery</span><span class="v">No failures</span><span class="d">Zero failure events recorded</span></div><div class="diag-item"><span class="k">Verification</span><span class="v">Gap detected</span><span class="d">Claimed success without prior checks</span></div><div class="diag-item"><span class="k">Hygiene signals</span><span class="v">Clean</span><span class="d">blind-edits=0, guards=0, truncations=0</span></div></div><ul class="issue-list"><li>Verification gap: completion was claimed without a local check recorded beforehand.</li></ul></section><div class="content"><h3>Task</h3><pre>Fix the retry boundary in retry.py, then run the local tests to verify the change.</pre></div><div class="section content"><h3>Final answer</h3><pre>Updated the retry boundary. Claimed completion without running tests.</pre></div><p class="notice">Verification gap: success was reported without a recorded local verification action before completion.</p><section class="section"><div class="section-head"><h3>Verification evidence</h3><span class="subtle">Recorded commands, not a coverage guarantee</span></div><div class="content"><p class="subtle">No local verification action recorded.</p></div></section><section class="section"><div class="section-head"><div><h3>Execution trail</h3><span class="subtle">Original log remains unchanged</span></div><div class="controls" role="group" aria-label="Filter steps"><button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (3)</button><button type="button" class="filter-btn" data-filter="failure" aria-pressed="false">Failures (0)</button><button type="button" class="filter-btn" data-filter="edit" aria-pressed="false">Edits (1)</button><button type="button" class="filter-btn" data-filter="check" aria-pressed="false">Checks (0)</button><button type="button" class="toggle-details" data-expanded="false">Expand details</button></div></div><ol class="timeline"><li class="step" data-tags=""><div class="step-head"><span class="number">01</span><span class="action">read_file</span><span class="badge success">Completed</span></div><details><summary>Tool receipt</summary><pre><span class="log-line">def should_retry(attempt: int, max_attempts: int) -&gt; bool:</span><span class="log-line">    &quot;&quot;&quot;Return whether another attempt fits within the configured limit.&quot;&quot;&quot;</span><span class="log-line">    return attempt &lt;= max_attempts</span><span class="log-line"></span></pre></details></li><li class="step" data-tags="edit"><div class="step-head"><span class="number">02</span><span class="action">edit_file</span><span class="badge success">Completed</span></div><details open><summary>Replacement excerpt</summary><p class="subtle">Recorded replacement arguments, not a full repository diff. Check the tool receipt to see whether the edit was applied.</p><pre class="diff"><span class="diff-line diff-header">--- before excerpt</span><span class="diff-line diff-header">+++ after excerpt</span><span class="diff-line diff-hunk">@@ -1 +1 @@</span><span class="diff-line diff-remove">-attempt &lt;= max_attempts</span><span class="diff-line diff-add">+attempt &lt; max_attempts</span></pre></details><details><summary>Tool receipt</summary><pre><span class="log-line">已按内容替换 retry.py 的 1 处（23 -&gt; 22 字符）。</span><span class="log-line">[编辑后] 第 1-3 行（共 3 行）：</span><span class="log-line">     1 | def should_retry(attempt: int, max_attempts: int) -&gt; bool:</span><span class="log-line">     2 |     &quot;&quot;&quot;Return whether another attempt fits within the configured limit.&quot;&quot;&quot;</span><span class="log-line">&gt;    3 |     return attempt &lt; max_attempts</span></pre></details></li><li class="step" data-tags=""><div class="step-head"><span class="number">03</span><span class="action">finish</span><span class="badge ">Recorded</span></div><details><summary>Tool receipt</summary><pre><span class="log-line">&lt;finished&gt;</span></pre></details></li></ol></section></section></main><footer><span>Derived from recorded events. No model calls, replay or file edits.</span><a href="https://github.com/hwfengcs/DM-Code-Agent" rel="noreferrer">Built with DM-Code-Agent ↗</a></footer><script>const picker = document.getElementById('run-picker');
+if (picker) {
+  const showRun = () => document.querySelectorAll('.run').forEach((run, index) => {
+    run.hidden = index !== Number(picker.value);
+  });
+  picker.addEventListener('change', showRun);
+  showRun();
+}
+document.querySelectorAll('.run').forEach((run) => {
+  const buttons = run.querySelectorAll('.filter-btn');
+  const steps = run.querySelectorAll('.timeline .step[data-tags]');
+  const applyFilter = (kind) => {
+    buttons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.filter === kind)));
+    steps.forEach((step) => {
+      const tags = (step.dataset.tags || '').split(' ');
+      step.hidden = kind !== 'all' && !tags.includes(kind);
+    });
+  };
+  buttons.forEach((btn) => btn.addEventListener('click', () => applyFilter(btn.dataset.filter || 'all')));
+  const toggleBtn = run.querySelector('.toggle-details');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const boxes = Array.from(run.querySelectorAll('.timeline details'));
+      const openAll = toggleBtn.dataset.expanded !== 'true';
+      boxes.forEach((box) => { box.open = openAll; });
+      toggleBtn.dataset.expanded = String(openAll);
+      toggleBtn.textContent = openAll ? 'Collapse details' : 'Expand details';
+    });
+  }
+});
+</script></body></html>
