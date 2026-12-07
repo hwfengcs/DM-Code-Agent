@@ -26,17 +26,17 @@ report engine into a lightweight tool you can use either with DM-Code-Agent itse
   `demo-run/report.html` comparing a verified repair against a skipped-verification run, with
   an optional `--open` flag.
 - **Online preview & documentation**: Publishes a direct static `demo-report.html` on GitHub
-  Pages (`https://hwfengcs.github.io/DM-Code-Agent/demo-report.html`), refreshes the bilingual
+  Pages (`https://hwfengcs.github.io/PatchProof/demo-report.html`), refreshes the bilingual
   READMEs, and expands regression tests and CI smoke checks.
 
 ## Install from GitHub Release
 
 ```bash
 # Core CLI (includes dm-agent-demo and dm-agent-trace diagnose)
-pip install "https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
+pip install "https://github.com/hwfengcs/PatchProof/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
 
 # Or with the optional local Web console
-pip install "dm-code-agent[web] @ https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
+pip install "dm-code-agent[web] @ https://github.com/hwfengcs/PatchProof/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
 ```
 
 Packages (`*.whl`, `*.tar.gz`) and `SHA256SUMS` are built and verified by the Release workflow

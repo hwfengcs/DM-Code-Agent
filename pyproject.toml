@@ -72,10 +72,10 @@ web = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/hwfengcs/DM-Code-Agent"
-Documentation = "https://hwfengcs.github.io/DM-Code-Agent/"
-Repository = "https://github.com/hwfengcs/DM-Code-Agent"
-Issues = "https://github.com/hwfengcs/DM-Code-Agent/issues"
+Homepage = "https://github.com/hwfengcs/PatchProof"
+Documentation = "https://hwfengcs.github.io/PatchProof/"
+Repository = "https://github.com/hwfengcs/PatchProof"
+Issues = "https://github.com/hwfengcs/PatchProof/issues"
 
 [project.scripts]
 dm-agent = "dm_agent.cli:main"

@@ -1,6 +1,6 @@
 # 快速开始
 
-[English guide](getting-started.en.md) · [中文首页](../README_ZH.md) · [在线交互演示](https://hwfengcs.github.io/DM-Code-Agent/)
+[English guide](getting-started.en.md) · [中文首页](../README_ZH.md) · [在线交互演示](https://hwfengcs.github.io/PatchProof/)
 
 先用离线演示检查一次代码修改，再配置模型，在自己的仓库中运行任务。
 
@@ -9,23 +9,23 @@
 需要 Python 3.10+。从 v2.2.0 GitHub Release 安装，前端产物随 wheel 分发，不需要 Node.js：
 
 ```bash
-pip install "dm-code-agent[web] @ https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
+pip install "dm-code-agent[web] @ https://github.com/hwfengcs/PatchProof/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
 ```
 
 只需要 CLI 时不装 Web extra：
 
 ```bash
-pip install https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl
+pip install https://github.com/hwfengcs/PatchProof/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl
 ```
 
 想隔离到独立工具环境，可以把第一条命令的 `pip install` 换为 `uv tool install`。
-Release 附件见 [v2.2.0](https://github.com/hwfengcs/DM-Code-Agent/releases/tag/v2.2.0)。
+Release 附件见 [v2.2.0](https://github.com/hwfengcs/PatchProof/releases/tag/v2.2.0)。
 
 开发者从源码安装，使用 CI 相同的锁文件：
 
 ```bash
-git clone https://github.com/hwfengcs/DM-Code-Agent.git
-cd DM-Code-Agent
+git clone https://github.com/hwfengcs/PatchProof.git
+cd PatchProof
 uv sync --frozen --extra dev
 ```
 

@@ -1,6 +1,6 @@
 # Getting started
 
-[简体中文](getting-started.md) · [Project](../README.md) · [Browser demo](https://hwfengcs.github.io/DM-Code-Agent/)
+[简体中文](getting-started.md) · [Project](../README.md) · [Browser demo](https://hwfengcs.github.io/PatchProof/)
 
 Inspect a complete run without a model key, then try a small task in your own repository.
 
@@ -10,12 +10,12 @@ Use Python 3.10+ in a virtual environment. The release wheel includes the browse
 you do not need Node.js:
 
 ```bash
-python -m pip install "dm-code-agent[web] @ https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
+python -m pip install "dm-code-agent[web] @ https://github.com/hwfengcs/PatchProof/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
 ```
 
 For an isolated tool installation, replace `python -m pip install` with `uv tool install`.
 Leave out `[web]` if you only need the CLI. Packages and checksums are attached to
-[v2.2.0](https://github.com/hwfengcs/DM-Code-Agent/releases/tag/v2.2.0).
+[v2.2.0](https://github.com/hwfengcs/PatchProof/releases/tag/v2.2.0).
 Package-name installation from PyPI is not available yet; use the release URL above.
 
 ## Inspect your first run
@@ -125,8 +125,8 @@ options; a trace and a checkpoint must never point at the same file.
 ## Develop from source
 
 ```bash
-git clone https://github.com/hwfengcs/DM-Code-Agent.git
-cd DM-Code-Agent
+git clone https://github.com/hwfengcs/PatchProof.git
+cd PatchProof
 uv sync --frozen --extra dev
 uv run --frozen dm-agent-demo --output demo-run
 uv run --frozen python -m pytest

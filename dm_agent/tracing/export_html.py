@@ -824,8 +824,8 @@ def export_session_report(
         "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-"
         + digest
         + "'; base-uri 'none'; form-action 'none'\">",
-        "<title>DM-Code-Agent · Run report</title><style>" + _STYLE + "</style></head><body>",
-        '<header><div class="brand"><span class="brand-mark">DM</span> DM-Code-Agent</div>',
+        "<title>PatchProof · Run report</title><style>" + _STYLE + "</style></head><body>",
+        '<header><div class="brand"><span class="brand-mark">PP</span> PatchProof</div>',
         '<p class="eyebrow">Standalone diagnostic report</p>',
     ]
     if demo:
@@ -864,7 +864,7 @@ def export_session_report(
     page.extend(
         [
             "</main><footer><span>Derived from recorded events. No model calls, replay or file edits.</span>",
-            '<a href="https://github.com/hwfengcs/DM-Code-Agent" rel="noreferrer">Built with DM-Code-Agent ↗</a></footer>',
+            '<a href="https://github.com/hwfengcs/PatchProof" rel="noreferrer">Built with PatchProof ↗</a></footer>',
             "<script>" + _SCRIPT + "</script></body></html>",
         ]
     )

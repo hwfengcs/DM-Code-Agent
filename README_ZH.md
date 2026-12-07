@@ -1,12 +1,12 @@
 <div align="center">
 
-<h1>DM-Code-Agent</h1>
+<h1>PatchProof</h1>
 
-<p><strong>可观测的 Coding Agent 与单文件 HTML 失败诊断报告。</strong><br>
+<p><strong>让每一次 Coding Agent 修改都有据可查。</strong> <em>（原名 DM-Code-Agent）</em><br>
 既可作为本地 Python Coding Agent 原生运行，也可通过 <code>dm-agent-trace diagnose</code> 直接外挂到 <strong>Claude Code</strong>、<strong>Codex</strong> 或任意本地 <code>git diff</code> + <code>pytest</code> 失败现场，一键导出可分享的单文件 HTML 证据报告。</p>
 
 <p>
-  <a href="https://github.com/hwfengcs/DM-Code-Agent/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/hwfengcs/DM-Code-Agent/ci.yml?branch=main&amp;style=flat-square&amp;label=build&amp;labelColor=18251f" alt="CI 状态"></a>
+  <a href="https://github.com/hwfengcs/PatchProof/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/hwfengcs/PatchProof/ci.yml?branch=main&amp;style=flat-square&amp;label=build&amp;labelColor=18251f" alt="CI 状态"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10%2B-81ecb0?style=flat-square&amp;labelColor=18251f" alt="Python 3.10 及以上"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-81ecb0?style=flat-square&amp;labelColor=18251f" alt="MIT 许可证"></a>
 </p>
@@ -14,8 +14,8 @@
 <p><a href="README.md">English</a> · <strong>简体中文</strong></p>
 
 <p>
-  <a href="https://hwfengcs.github.io/DM-Code-Agent/demo-report.html"><strong>在线 HTML 报告</strong></a> &nbsp; / &nbsp;
-  <a href="https://hwfengcs.github.io/DM-Code-Agent/"><strong>交互展厅</strong></a> &nbsp; / &nbsp;
+  <a href="https://hwfengcs.github.io/PatchProof/demo-report.html"><strong>在线 HTML 报告</strong></a> &nbsp; / &nbsp;
+  <a href="https://hwfengcs.github.io/PatchProof/"><strong>交互展厅</strong></a> &nbsp; / &nbsp;
   <a href="#30-秒零门槛体验无需-api-key无需换-agent"><strong>30 秒体验</strong></a> &nbsp; / &nbsp;
   <a href="docs/demo-report.html"><strong>仓库静态示例</strong></a> &nbsp; / &nbsp;
   <a href="docs/README.md"><strong>完整文档</strong></a>
@@ -29,20 +29,20 @@
 
 多数 Coding Agent 跑完只留下一屏 400 行的终端滚屏：改了哪几行、第一个报错堆栈在哪、宣布“已完成”前到底跑没跑测试，都要人工往上翻。
 
-DM-Code-Agent 把一次运行浓缩成**一个离线单文件 HTML 报告**（无需服务端、零网络请求、内置严格 `Content-Security-Policy: default-src 'none'`）：首屏呈现健康度诊断卡片、主/终失败阶段、高亮的首个失败 Traceback、红绿 Unified Diff，以及 `All / Failures / Edits / Checks` 交互式步骤筛选。
+PatchProof 把一次运行浓缩成**一个离线单文件 HTML 报告**（无需服务端、零网络请求、内置严格 `Content-Security-Policy: default-src 'none'`）：首屏呈现健康度诊断卡片、主/终失败阶段、高亮的首个失败 Traceback、红绿 Unified Diff，以及 `All / Failures / Edits / Checks` 交互式步骤筛选。
 
-<a href="https://hwfengcs.github.io/DM-Code-Agent/demo-report.html">
-  <img src="docs/media/report-hero.png" alt="DM-Code-Agent 单文件 HTML 诊断报告首屏图：包含诊断总览卡片、高亮 AssertionError 堆栈、验证证据与 Unified Diff" width="100%">
+<a href="https://hwfengcs.github.io/PatchProof/demo-report.html">
+  <img src="docs/media/report-hero.png" alt="PatchProof 单文件 HTML 诊断报告首屏图：包含诊断总览卡片、高亮 AssertionError 堆栈、验证证据与 Unified Diff" width="100%">
 </a>
 
-> **[直接打开在线交互式 HTML 报告](https://hwfengcs.github.io/DM-Code-Agent/demo-report.html)** · **[对比“已验证”与“跳过测试”两次运行](https://hwfengcs.github.io/DM-Code-Agent/)** · **[仓库内静态示例 (`docs/demo-report.html`)](docs/demo-report.html)**
+> **[直接打开在线交互式 HTML 报告](https://hwfengcs.github.io/PatchProof/demo-report.html)** · **[对比“已验证”与“跳过测试”两次运行](https://hwfengcs.github.io/PatchProof/)** · **[仓库内静态示例 (`docs/demo-report.html`)](docs/demo-report.html)**
 >
 > *由 `dm-agent-demo` 生成：脚本化决策 + 真实文件修改 + 真实本地 `unittest` 执行，无需模型 Key。它展示的是过程可检查性，不代表模型评测分数。*
 
 <details>
 <summary><strong>展开查看完整报告长图</strong></summary>
 
-<img src="docs/media/report-overview.png" alt="DM-Code-Agent 单文件 HTML 诊断报告完整长图" width="100%">
+<img src="docs/media/report-overview.png" alt="PatchProof 单文件 HTML 诊断报告完整长图" width="100%">
 
 </details>
 
@@ -53,7 +53,7 @@ DM-Code-Agent 把一次运行浓缩成**一个离线单文件 HTML 报告**（�
 仅需安装核心包（Python 3.10+，不需要 Node.js 或启动 Web 服务端）：
 
 ```bash
-pip install "https://github.com/hwfengcs/DM-Code-Agent/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
+pip install "https://github.com/hwfengcs/PatchProof/releases/download/v2.2.0/dm_code_agent-2.2.0-py3-none-any.whl"
 ```
 
 ### 方式一 · 一条命令跑通 No-Key Demo
@@ -89,7 +89,7 @@ dm-agent-trace diagnose --codex-log rollout.jsonl --output diagnosis.html --incl
 
 ## 与传统黑盒 Coding Agent 的核心差异
 
-| 排障与协作痛点 | 传统黑盒 Coding Agent | DM-Code-Agent |
+| 排障与协作痛点 | 传统黑盒 Coding Agent | PatchProof |
 | --- | --- | --- |
 | **改完代码到底跑没跑测试？** | 埋在几百行终端输出里，极易漏掉“假完成” | 显式标出 **Verification Gap（验证缺口）** 与每次校验退出码 |
 | **第一步在哪挂的、最后为什么停？** | 混杂的原始 stdout/stderr | 确定性 **Primary → Final 失败阶段** + 首屏高亮首个失败 Traceback |
@@ -139,7 +139,7 @@ flowchart LR
 
 ## 作为原生 Coding Agent 使用
 
-需要由 DM-Code-Agent 直接在仓库中执行任务时，配置 `DEEPSEEK_API_KEY`、`OPENAI_API_KEY`、`CLAUDE_API_KEY` 或 `GEMINI_API_KEY`：
+需要由 PatchProof 直接在仓库中执行任务时，配置 `DEEPSEEK_API_KEY`、`OPENAI_API_KEY`、`CLAUDE_API_KEY` 或 `GEMINI_API_KEY`：
 
 ```bash
 dm-agent "分析当前项目结构，列出最适合优先补测试的模块" \
@@ -159,7 +159,7 @@ dm-agent-trace export sessions/review.jsonl --output review.html --include-conte
 
 所有文章均附带原始证据与离线复现：
 
-- **真实维护案例**：**[12 项针对性检查通过了，更大范围的测试仍然失败](docs/case-studies/failure-classification/README_ZH.md)**（[在线 HTML 报告](https://hwfengcs.github.io/DM-Code-Agent/cases/failure-classification.html)）——保留真实模型修复失败的完整补丁、失败套件输出、token 用量与零 Key 离线复现。
+- **真实维护案例**：**[12 项针对性检查通过了，更大范围的测试仍然失败](docs/case-studies/failure-classification/README_ZH.md)**（[在线 HTML 报告](https://hwfengcs.github.io/PatchProof/cases/failure-classification.html)）——保留真实模型修复失败的完整补丁、失败套件输出、token 用量与零 Key 离线复现。
 - **[为什么源码里的 error 会触发重规划](docs/articles/02-error-is-not-failure.zh.md)**——`from errors import NotFound` 曾被误判为工具失败；按来源区分状态与源码正文后，30 份历史 trace 消除 38 次误报。
 - **[更多步数为什么未必更成功](docs/articles/01-more-steps.zh.md)**——通过数从 22 增至 24 的同时出现 4 题回归，估算 token 增加 30.6%。
 - **[先找到内容，再修改代码](docs/articles/03-content-anchored-edits.zh.md)**——内容锚定编辑消除过期行号误伤，并顺带定位另一处边界缺陷。
@@ -182,8 +182,8 @@ dm-agent-trace export sessions/review.jsonl --output review.html --include-conte
 全部测试与确定性评估均可离线、无 API Key 运行：
 
 ```bash
-git clone https://github.com/hwfengcs/DM-Code-Agent.git
-cd DM-Code-Agent
+git clone https://github.com/hwfengcs/PatchProof.git
+cd PatchProof
 uv sync --frozen --extra dev
 uv run --frozen dm-agent-demo --output demo-run
 uv run --frozen python -m pytest

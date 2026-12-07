@@ -1,6 +1,6 @@
 # 在线演示与媒体复现
 
-[公开展厅](https://hwfengcs.github.io/DM-Code-Agent/) 是从公开 fixture 生成的静态站点。
+[公开展厅](https://hwfengcs.github.io/PatchProof/) 是从公开 fixture 生成的静态站点。
 它展示可点击的报告，不启动 agent、不连接模型，也不开放服务器命令执行接口。
 完整本地工作台见 [Web 控制台](web.md)。
 

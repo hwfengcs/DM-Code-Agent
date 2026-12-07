@@ -1,6 +1,6 @@
 # 文档
 
-按主题拆分，每份只讲一件事。[English homepage](../README.md) · [中文首页](../README_ZH.md) · [在线演示](https://hwfengcs.github.io/DM-Code-Agent/)。
+按主题拆分，每份只讲一件事。[English homepage](../README.md) · [中文首页](../README_ZH.md) · [在线演示](https://hwfengcs.github.io/PatchProof/)。
 
 ## 上手
 
