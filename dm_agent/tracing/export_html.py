@@ -125,10 +125,10 @@ font:15px/1.6 'Geist','Inter','Segoe UI',system-ui,sans-serif;-webkit-font-smoot
 a{color:var(--blue);text-underline-offset:3px}a:focus-visible,summary:focus-visible,
 select:focus-visible,button:focus-visible{outline:3px solid #0071e3;outline-offset:3px}
 header,main,footer{max-width:1120px;margin:auto;padding:32px 40px}
-header{padding-top:44px;padding-bottom:24px}.brand{font-weight:650;letter-spacing:-.02em;
+header{padding-top:44px;padding-bottom:24px}.brand{font-weight:680;letter-spacing:-.025em;
 display:flex;align-items:center;gap:10px}.brand-mark{display:inline-grid;place-items:center;
-width:32px;height:32px;border:1px solid #d0d5dd;background:var(--surface);border-radius:9px;
-font:600 12px 'Geist Mono',monospace}
+width:32px;height:32px;border:1px solid #243830;background:#0b1015;color:#6ee7b7;border-radius:9px;
+font:700 12px 'Geist Mono',monospace;letter-spacing:-.03em}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
 color:var(--muted);margin:28px 0 10px}h1{font-size:clamp(32px,4.5vw,48px);line-height:1.08;
 letter-spacing:-.045em;font-weight:650;margin:0 0 14px}h2{font-size:24px;line-height:1.3;

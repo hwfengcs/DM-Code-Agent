@@ -1,6 +1,10 @@
 <div align="center">
 
-<h1>PatchProof</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/media/logo-light.svg">
+  <img src="docs/media/logo-light.svg" alt="PatchProof — Verify every agent patch" height="58">
+</picture>
 
 <p><strong>Show the proof behind every coding agent patch.</strong> <em>(formerly DM-Code-Agent)</em><br>
 Run it as an inspectable Python coding agent — or plug <code>dm-agent-trace diagnose</code> directly into <strong>Claude Code</strong>, <strong>Codex</strong>, or any local <code>git diff</code> + <code>pytest</code> failure to export a single-file, shareable HTML diagnostic report.</p>

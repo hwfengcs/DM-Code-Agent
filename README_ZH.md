@@ -1,6 +1,10 @@
 <div align="center">
 
-<h1>PatchProof</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/media/logo-light.svg">
+  <img src="docs/media/logo-light.svg" alt="PatchProof — 让每一次 Agent 修改都有据可查" height="58">
+</picture>
 
 <p><strong>让每一次 Coding Agent 修改都有据可查。</strong> <em>（原名 DM-Code-Agent）</em><br>
 既可作为本地 Python Coding Agent 原生运行，也可通过 <code>dm-agent-trace diagnose</code> 直接外挂到 <strong>Claude Code</strong>、<strong>Codex</strong> 或任意本地 <code>git diff</code> + <code>pytest</code> 失败现场，一键导出可分享的单文件 HTML 证据报告。</p>
