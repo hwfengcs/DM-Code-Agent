@@ -3,11 +3,17 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 from typing import Any
 
 from .analysis import analyze_events, analyze_trace_directory
+from .diagnose import (
+    build_diagnostic_entries,
+    save_diagnostic_html,
+    save_diagnostic_trace,
+)
 from .export_html import save_session_report
 from .fork import _fork, fork_session
 from .render import _analyze, _analyze_dir, _diff, _view, render_trace_directory_markdown
@@ -122,6 +128,86 @@ def parse_args(argv: Any = None) -> argparse.Namespace:
         help="Destination file. Defaults to <session>.fork-<entry-id>.jsonl next to the source.",
     )
     fork_parser.add_argument("--json", action="store_true", help="Print fork result as JSON.")
+
+    diagnose_parser = subparsers.add_parser(
+        "diagnose",
+        help=(
+            "Diagnose local git diff, pytest output, or external Claude Code / Codex logs "
+            "and optionally export a standalone HTML report."
+        ),
+    )
+    diagnose_parser.add_argument(
+        "--workspace",
+        type=Path,
+        default=Path("."),
+        help="Workspace directory for git diff and local checks (default: current directory).",
+    )
+    diagnose_parser.add_argument(
+        "--no-git",
+        action="store_true",
+        help="Skip capturing local git diff from the workspace.",
+    )
+    diagnose_parser.add_argument(
+        "--pytest-log",
+        type=Path,
+        help="Path to an existing pytest or unittest output log file.",
+    )
+    diagnose_parser.add_argument(
+        "--run-pytest",
+        action="store_true",
+        help="Run 'python -m pytest' in --workspace and attach its exit code and output.",
+    )
+    diagnose_parser.add_argument(
+        "--command",
+        dest="check_command",
+        type=str,
+        help="Run a local verification shell command in --workspace and attach its output.",
+    )
+    diagnose_parser.add_argument(
+        "--claude-log",
+        type=Path,
+        help="Import a Claude Code JSONL session log (unknown fields degrade safely).",
+    )
+    diagnose_parser.add_argument(
+        "--codex-log",
+        type=Path,
+        help="Import a Codex CLI JSONL log (unknown fields degrade safely).",
+    )
+    diagnose_parser.add_argument(
+        "--log",
+        type=Path,
+        help="Import a generic external agent JSONL or plain-text log (auto-detected).",
+    )
+    diagnose_parser.add_argument(
+        "--task",
+        type=str,
+        help="Optional short task label for the diagnosed run.",
+    )
+    diagnose_parser.add_argument(
+        "--output",
+        type=Path,
+        help="Destination standalone HTML diagnostic report (structure-only by default).",
+    )
+    diagnose_parser.add_argument(
+        "--trace-output",
+        type=Path,
+        help="Optional destination for the normalized append-only JSONL trace.",
+    )
+    diagnose_parser.add_argument(
+        "--include-content",
+        action="store_true",
+        help="Include redacted diff, task and log excerpts in the HTML report. Review before sharing.",
+    )
+    diagnose_parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Replace an existing --output or --trace-output; never overwrites input logs.",
+    )
+    diagnose_parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Print diagnostic summary as JSON.",
+    )
     return parser.parse_args(argv)
 
 
@@ -208,7 +294,124 @@ def main(argv: Any = None) -> int:
             output=args.output,
             as_json=args.json,
         )
+    if args.command == "diagnose":
+        return _run_diagnose(args)
     return 2
+
+
+def _run_diagnose(args: argparse.Namespace) -> int:
+    if not args.workspace.is_dir():
+        print(f"Workspace directory not found: {args.workspace}", file=sys.stderr)
+        return 2
+    input_logs: list[Path] = []
+    for flag, path in (
+        ("--pytest-log", args.pytest_log),
+        ("--claude-log", args.claude_log),
+        ("--codex-log", args.codex_log),
+        ("--log", args.log),
+    ):
+        if path is not None:
+            if not path.is_file():
+                print(f"Input file for {flag} not found: {path}", file=sys.stderr)
+                return 2
+            input_logs.append(path)
+
+    protected = tuple(input_logs)
+    try:
+        entries, meta = build_diagnostic_entries(
+            workspace=args.workspace,
+            include_git=not args.no_git,
+            pytest_log=args.pytest_log,
+            run_pytest=args.run_pytest,
+            command=args.check_command,
+            claude_log=args.claude_log,
+            codex_log=args.codex_log,
+            generic_log=args.log,
+            task=args.task,
+        )
+        trace_written: Path | None = None
+        if args.trace_output is not None:
+            trace_written = save_diagnostic_trace(
+                entries, args.trace_output, force=args.force, protected_paths=protected
+            )
+        html_written: Path | None = None
+        if args.output is not None:
+            source_label = input_logs[0].name if input_logs else args.workspace.resolve().name
+            html_written = save_diagnostic_html(
+                entries,
+                args.output,
+                source_name=source_label,
+                include_content=args.include_content,
+                force=args.force,
+                protected_paths=protected,
+            )
+    except (OSError, ValueError) as exc:
+        print(f"Cannot diagnose workspace: {exc}", file=sys.stderr)
+        return 2
+
+    analysis = meta["analysis"]
+    if args.json:
+        payload = {
+            "mode": "external_diagnosis",
+            "external_source": meta["external_source"],
+            "sources": meta["sources"],
+            "step_count": meta["step_count"],
+            "unknown_entries": meta["unknown_entries"],
+            "warnings": meta["warnings"],
+            "html_report": str(html_written) if html_written is not None else None,
+            "trace_output": str(trace_written) if trace_written is not None else None,
+            "include_content": bool(args.include_content),
+            "analysis": analysis,
+        }
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+
+    health = analysis["trace_health"]
+    verification = analysis["verification"]
+    recovery = analysis["recovery"]
+    print("External run diagnosis")
+    print(f"Source: {meta['external_source']}")
+    print(f"Status: {analysis.get('status', 'unknown')}")
+    print(f"Steps recorded: {meta['step_count']}")
+    print(f"Primary failure stage: {analysis['primary_failure_stage']}")
+    print(f"Final failure stage: {analysis['final_failure_stage']}")
+    print(
+        "Verification: "
+        f"actions={verification['count']}, "
+        f"before_finish={str(verification['before_finish']).lower()}, "
+        f"gap={str(verification['gap']).lower()}"
+    )
+    print(
+        "Recovery: "
+        f"failures={recovery['failure_event_count']}, "
+        f"recovered={str(recovery['recovered']).lower()}"
+    )
+    print(f"Health: {health['grade']} ({health['score']:.2f})")
+    if meta["unknown_entries"]:
+        print(f"Unknown / degraded entries: {meta['unknown_entries']}")
+    if health["issues"]:
+        print("Issues:")
+        for issue in health["issues"]:
+            print(f"- {issue}")
+    if meta["warnings"]:
+        print("Notes:")
+        for warning in meta["warnings"]:
+            print(f"- {warning}")
+    if trace_written is not None:
+        print(f"Normalized trace written: {trace_written}")
+    if html_written is not None:
+        if args.include_content:
+            print(
+                "Including redacted diff, task and tool excerpts. "
+                "Review the HTML locally before sharing; private details may remain."
+            )
+        else:
+            print(
+                "Exporting structure only; task, answer, code, paths and tool output are omitted. "
+                "Re-run with --include-content to embed redacted diff and log excerpts."
+            )
+        print(f"HTML report written: {html_written}")
+    return 0
 
 
 def _load_trace_for_cli(path: Path) -> list[dict[str, Any]] | None:

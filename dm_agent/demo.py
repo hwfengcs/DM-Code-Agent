@@ -8,6 +8,7 @@ import json
 import os
 import re
 import sys
+import webbrowser
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -20,6 +21,7 @@ from dm_agent.tools.base import Tool
 from dm_agent.tools.execution_tools import run_tests
 from dm_agent.tools.file_tools import edit_file, read_file
 from dm_agent.tracing import TraceWriter, analyze_events, load_session_entries
+from dm_agent.tracing.export_html import export_session_report
 
 DEMO_DESCRIPTION = (
     "Scripted assistant decisions with real file edits and local unittest checks. "
@@ -191,6 +193,9 @@ def _run_case(output: Path, *, verify: bool) -> dict[str, Any]:
         "step_count": len(result["steps"]),
         "test_returncodes": test_returncodes,
         "verification_gap": analysis["verification"]["gap"],
+        "health_grade": analysis["trace_health"]["grade"],
+        "health_score": analysis["trace_health"]["score"],
+        "primary_failure_stage": analysis["primary_failure_stage"],
     }
 
 
@@ -211,13 +216,26 @@ def run_demo(output: Path) -> dict[str, Any]:
     (output / "before").mkdir()
     _write_new(output / "before" / "retry.py", ORIGINAL_SOURCE)
     _write_new(output / "README.txt", DEMO_DESCRIPTION + "\n")
+    cases = [_run_case(output, verify=True), _run_case(output, verify=False)]
+    # 合成公开场景无敏感信息，默认自动导出含完整诊断卡片、Diff 与高亮堆栈的独立 HTML 报告。
+    combined_entries: list[dict[str, Any]] = []
+    for case in cases:
+        combined_entries.extend(load_session_entries(output / case["trace"]))
+    report_html = export_session_report(
+        combined_entries,
+        source_name="dm-agent-demo",
+        include_content=True,
+        demo=True,
+    )
+    _write_new(output / "report.html", report_html)
     manifest = {
         "schema_version": 1,
         "source": "scripted",
         "demo": True,
         "description": DEMO_DESCRIPTION,
         "model_requests": 0,
-        "cases": [_run_case(output, verify=True), _run_case(output, verify=False)],
+        "report": "report.html",
+        "cases": cases,
     }
     _write_new(output / "manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     return manifest
@@ -231,6 +249,12 @@ def main(argv: list[str] | None = None) -> int:
         default=Path("demo-run"),
         help="New or empty output directory (default: demo-run).",
     )
+    parser.add_argument(
+        "--open",
+        action="store_true",
+        dest="open_browser",
+        help="Open the generated standalone HTML diagnostic report in your default browser.",
+    )
     args = parser.parse_args(argv)
     print(DEMO_DESCRIPTION)
     try:
@@ -242,11 +266,18 @@ def main(argv: list[str] | None = None) -> int:
         evidence = (
             "tests failed, then passed" if case["id"] == "verified" else "verification gap detected"
         )
-        print(f"  {case['id']}: {case['step_count']} steps; {evidence}")
+        print(
+            f"  {case['id']}: {case['step_count']} steps; {evidence}; "
+            f"health={case['health_grade']} ({case['health_score']:.2f})"
+        )
     output = args.output.resolve()
+    report_path = output / manifest["report"]
+    print(f"Standalone HTML report (open directly in browser): {report_path}")
     print(f"Evidence saved in: {output}")
-    print(f'dm-agent-trace analyze "{output / "sessions" / "verified.jsonl"}"')
+    print(f'dm-agent-trace analyze "{output / "sessions" / "unverified.jsonl"}"')
     print(f'dm-agent-web --read-only --sessions-dir "{output / "sessions"}"')
+    if args.open_browser:
+        webbrowser.open(report_path.as_uri())
     return 0
 
 
